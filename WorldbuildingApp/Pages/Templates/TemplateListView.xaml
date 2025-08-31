@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorldbuildingApp.Pages.Templates.TemplateListView">
+    <VerticalStackLayout x:Name="mainElement" Margin="20">
+        <Label Text="Wybierz szablon" VerticalOptions="Center" HorizontalOptions="Center" />
+        <CollectionView x:Name="listAll" ItemsLayout="VerticalGrid, 5">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout>
+                        <Border Padding="2" Stroke="MediumTurquoise">
+                            <VerticalStackLayout>
+                                <Label HorizontalTextAlignment="Center" VerticalTextAlignment="Center" LineBreakMode="WordWrap" HeightRequest="100" WidthRequest="100" Text="{Binding .}"></Label>
+                                <HorizontalStackLayout>
+                                    <Button Text="Edytuj" Clicked="editTemplate" Margin="5"></Button>
+                                    <Button Text="Usuń" Clicked="deleteTemplate" Margin="5"></Button>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button Text="Dodaj nowy szablon" Margin="5" Clicked="addNew"></Button>
+        <Button Text="Wróć do listy artykułów" Margin="5" Clicked="returnToArticleList"></Button>
+    </VerticalStackLayout>
+</ContentView>

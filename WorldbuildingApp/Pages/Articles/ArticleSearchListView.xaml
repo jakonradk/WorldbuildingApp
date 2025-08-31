@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorldbuildingApp.Pages.Articles.ArticleSearchListView">
+    <VerticalStackLayout x:Name="mainElement" Margin="20">
+        <Label x:Name="mainLabel" VerticalOptions="Center" HorizontalOptions="Center" />
+        <CollectionView x:Name="listAll" ItemsLayout="VerticalGrid, 5">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout>
+                        <Border Padding="2" Stroke="MediumTurquoise">
+                            <Label HorizontalTextAlignment="Center" VerticalTextAlignment="Center" LineBreakMode="WordWrap" HeightRequest="100" WidthRequest="100" Text="{Binding Title}"></Label>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="articleChosen"></TapGestureRecognizer>
+                            </Border.GestureRecognizers>
+                        </Border>
+                        <Label IsVisible="false" Text="{Binding Template}"></Label>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button Text="Wróć do listy artykułów" Margin="5" Clicked="returnToArticleList"></Button>
+    </VerticalStackLayout>
+</ContentView>

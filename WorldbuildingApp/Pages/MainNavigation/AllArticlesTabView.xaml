@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorldbuildingApp.Pages.MainNavigation.AllArticlesTabView"
+             x:Name="currentView">
+    <VerticalStackLayout x:Name="mainElement" Margin="20">
+        <SearchBar TextChanged="changeSearchList" SearchButtonPressed="moveToSearchView">
+            <SearchBar.GestureRecognizers>
+                <PointerGestureRecognizer PointerPressed="showSearchList" PointerEntered="enteredSearch" PointerExited="exitedSearch"></PointerGestureRecognizer>
+            </SearchBar.GestureRecognizers>
+        </SearchBar>
+        <ListView x:Name="searchList" IsVisible="{Binding Source={x:Reference currentView}, Path=isVisible}">
+            <ListView.GestureRecognizers>
+                <PointerGestureRecognizer PointerEntered="enteredSearchList" PointerExited="exitedSearchList"></PointerGestureRecognizer>
+            </ListView.GestureRecognizers>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Tapped="clickedAtLabel" Text="{Binding Title}" Detail="{Binding Template}">
+                    </TextCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <VerticalStackLayout>
+            <Label Text="Wybierz artykuł" VerticalOptions="Center" HorizontalOptions="Center" />
+            <CollectionView x:Name="listAll" ItemsLayout="VerticalGrid, 5" IsGrouped="true">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout>
+                            <Border Padding="2" Stroke="MediumTurquoise">
+                                <Label HorizontalTextAlignment="Center" VerticalTextAlignment="Center" LineBreakMode="WordWrap" HeightRequest="100" WidthRequest="100" Text="{Binding Title}"></Label>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer NumberOfTapsRequired="2" Tapped="articleChosen"></TapGestureRecognizer>
+                                </Border.GestureRecognizers>
+                            </Border>
+                            <Label IsVisible="false" Text="{Binding Template}"></Label>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.GroupHeaderTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding Name}" BackgroundColor="LightGray" FontAttributes="Bold" />
+                    </DataTemplate>
+                </CollectionView.GroupHeaderTemplate>
+            </CollectionView>
+            <Button Text="Dodaj nowy artykuł" Clicked="addArticle" Margin="5"></Button>
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentView>

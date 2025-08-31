@@ -1,0 +1,16 @@
+<toolkit:Popup
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:system="clr-namespace:System;assembly=mscorlib"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:TypeArguments="system:Boolean?"
+    x:Class="WorldbuildingApp.Pages.Alerts.YesOrNoAlert">
+
+    <VerticalStackLayout Spacing="5">
+        <Label x:Name="alertContent" />
+        <Button x:Name="yesButton" Clicked="agreedChosen" />
+        <Button x:Name="noButton" Clicked="disagreedChosen" />
+        <Button x:Name="cancelButton" Clicked="canceledChosen" />
+    </VerticalStackLayout>
+</toolkit:Popup>
+

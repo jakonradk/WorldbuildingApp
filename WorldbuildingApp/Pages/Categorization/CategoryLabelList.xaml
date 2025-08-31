@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorldbuildingApp.Pages.Categorization.CategoryLabelList"
+             xmlns:categorization="clr-namespace:WorldbuildingApp.Pages.Categorization"
+             x:Name="currentView">
+    <VerticalStackLayout x:Name="mainElement">
+        <Border Padding="2" Stroke="Black" StrokeThickness="2">
+            <CollectionView x:Name="listAll" ItemsLayout="VerticalGrid, 5">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <HorizontalStackLayout>
+                            <categorization:CategoryLabelElement CategoryName="{Binding .}"></categorization:CategoryLabelElement>
+                            <Button BindingContext="{x:Reference currentView}" IsVisible="{Binding isVisible}" Text="X" HeightRequest="5" WidthRequest="5" Clicked="removeFromCategory"></Button>
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Border>
+        <Button BindingContext="{x:Reference currentView}" IsVisible="{Binding isVisible}" Text="Dodaj artykuł do kategorii" Clicked="addToCategory"></Button>
+    </VerticalStackLayout>
+</ContentView>

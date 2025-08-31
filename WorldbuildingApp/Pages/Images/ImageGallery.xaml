@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorldbuildingApp.Pages.Images.ImageGallery">
+    <CollectionView x:Name="gallery" ItemsLayout="VerticalGrid, 5">
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <VerticalStackLayout>
+                    <Border Stroke="Black" WidthRequest="154" HeightRequest="154">
+                        <Image Aspect="AspectFill" WidthRequest="150" HeightRequest="150" Source="{Binding SourcePath}"></Image>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="pictureChosen"></TapGestureRecognizer>
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Label IsVisible="false" Text="{Binding CurrentCount}"></Label>
+                </VerticalStackLayout>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentView>
